@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<h1 class="h3">Sales reports</h1>
+<p>Today: {{summary[0][0]}} orders, Rs {{summary[0][1]}}<br>Last 7 days: {{summary[1][0]}} orders, Rs {{summary[1][1]}}</p>
+{% for title in charts %}<h2 class="h5">{{title}}</h2><canvas id="c{{loop.index0}}" height="90"></canvas>{% endfor %}
+<h2 class="h5 mt-4">Recent feedback</h2>{% for f in feedback %}<p>{{f.name}}: {{f.rating}}/5 {{f.comment}}</p>{% else %}<p>No feedback yet.</p>{% endfor %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script>
+const data={{charts|tojson}};document.querySelectorAll('canvas').forEach(c=>{const t=c.previousElementSibling.textContent,d=data[t];
+new Chart(c,{type:'bar',data:{labels:d.labels,datasets:[{label:t,data:d.values,backgroundColor:'#96584E'}]}})})</script>{% endblock %}

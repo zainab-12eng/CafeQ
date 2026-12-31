@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero p-4 p-md-5"><div class="row align-items-center g-4"><div class="col-md-6 text-center text-md-start"><h1>CafeQ</h1>
+<p class="fs-4">Our university cafeteria, without the queue.</p>
+<p class="mx-auto" style="max-width:34rem">See what is fresh today from your classroom, order it, and collect it when it is ready.</p>
+<a class="btn btn-primary btn-lg m-1" href="/login">Log in</a> <a class="btn btn-light btn-lg m-1" href="/signup">Sign up</a></div><div class="col-md-6"><img class="img-fluid rounded-4" src="/static/food/hero.jpg" alt="Burger, fries, wraps and fried chicken"></div></div></section>
+<div class="row g-3 my-3 text-center">{% for img,title,text in [('biryani.jpg','Meals and fast food','Biryani, burgers and fries for your lunch break.'),('samosa.jpg','Samosas and snacks','Hot, crispy samosas with chutney.'),('chai.jpg','Chai and drinks','A hot cup or a cold bottle between classes.')] %}
+<div class="col-md-4"><div class="card h-100"><img class="card-img-top food" src="/static/food/{{img}}" alt=""><div class="card-body"><h2 class="h4">{{title}}</h2><p class="mb-0">{{text}}</p></div></div></div>{% endfor %}</div>
+<h2 class="h4 text-center mt-4">How it works</h2><p class="text-center">Choose your food, pick a time, then show your token at the counter.</p>{% endblock %}

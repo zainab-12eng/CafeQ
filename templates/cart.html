@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<h1 class="h3">Your cart</h1>
+{% for i,qty,p in lines %}<form method="post" class="card card-body mb-2 flex-row gap-2 align-items-center">
+<input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="item" value="{{i.id}}">
+<span class="me-auto">{{i.name}}, Rs {{p}}</span><input class="form-control w-25" type="number" name="qty" value="{{qty}}" min="0" max="20">
+<button class="btn btn-outline-secondary">Update</button></form>{% endfor %}
+{% if lines %}<form method="post" class="card card-body gap-2"><input type="hidden" name="csrf" value="{{session.csrf}}">
+<strong>Total: Rs {{total}} (pay at the counter)</strong><label>Pickup time<select class="form-select" name="pickup">{% for s in slots %}<option>{{s}}</option>{% endfor %}</select></label>
+<button class="btn btn-primary">Place order</button></form>{% else %}<p>Your cart is empty. <a href="/">Choose food from the menu</a>.</p>{% endif %}{% endblock %}

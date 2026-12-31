@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}<h1 class="h3">My orders</h1>
+{% for o,ls in orders %}<div class="card card-body mb-3"><div class="token">{{o.token}}</div>
+<p><span class="badge text-bg-{{'success' if o.status=='Ready' else 'secondary'}}">{{o.status}}</span> {{o.day}}, pickup {{o.pickup}}, Rs {{o.total}}</p>
+{% for l in ls %}<div>{{l.qty}} x {{l.name}}
+{% if o.status=='Collected' and not l.rating %}<form method="post" action="/order/{{o.id}}/rate" class="d-flex gap-2 my-1">
+<input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="line" value="{{l.id}}">
+<select name="rating" aria-label="Rating">{% for n in [5,4,3,2,1] %}<option>{{n}}</option>{% endfor %}</select>
+<input name="comment" placeholder="Feedback"><button class="btn btn-sm btn-outline-secondary">Rate</button></form>{% endif %}</div>{% endfor %}
+<div class="d-flex gap-2 mt-2">{% for a,label in [('reorder','Order again'),('cancel','Cancel order')] %}{% if a!='cancel' or o.status=='Received' %}
+<form method="post" action="/order/{{o.id}}/{{a}}"><input type="hidden" name="csrf" value="{{session.csrf}}"><button class="btn btn-sm btn-outline-secondary">{{label}}</button></form>{% endif %}{% endfor %}</div></div>
+{% else %}<p>No orders yet.</p>{% endfor %}
+{% if live %}<script>setInterval(()=>{if(!document.activeElement.matches('input,select'))location.reload()},10000)</script>{% endif %}{% endblock %}

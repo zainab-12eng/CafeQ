@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CafeQ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+<style>:root{--cream:#F1E4CC;--sage:#798165;--peach:#8C6046;--wine:#96584E;--dark:#2C2725;
+--bs-body-bg:#F1E4CC;--bs-body-color:#2C2725;--bs-link-color-rgb:140,59,60;--bs-link-hover-color-rgb:54,69,42}
+header{background:var(--dark)}header a,header button{color:var(--cream);text-decoration:none}
+h1,h2,.brand{font-family:'Playfair Display',Georgia,serif}.token{font-size:3rem;font-weight:800;color:var(--wine)}
+.card{background:#fbf5e8;border:1px solid #79816566;border-radius:18px;overflow:hidden}.btn{border-radius:30px}
+.btn-primary{--bs-btn-bg:#96584E;--bs-btn-border-color:#96584E;--bs-btn-hover-bg:#2C2725;--bs-btn-hover-border-color:#2C2725;--bs-btn-active-bg:#2C2725}
+.btn-outline-secondary,.btn-outline-success{--bs-btn-color:#2C2725;--bs-btn-border-color:#798165;--bs-btn-hover-bg:#798165;--bs-btn-active-bg:#798165}
+.form-control,.form-select{border-color:var(--sage)}.text-bg-warning{background:var(--peach)!important}
+.text-bg-success{background:var(--dark)!important}.text-bg-secondary{background:var(--wine)!important}
+img.food{height:170px;object-fit:cover}.hero{background:var(--sage);border-radius:200px 200px 24px 24px;color:#fff}
+.hero h1{font-size:clamp(3rem,10vw,6rem);color:#fbf5e8}.hero{background:#2C2725;border-radius:28px}.hero p{color:#F1E4CC}
+.text-bg-warning{color:#fff!important}.card{box-shadow:0 8px 22px #2C27251f;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}img.food{height:200px}
+img.food[src$="coffee.jpg"],img.food[src$="drinks.jpg"]{object-fit:contain;background:#fff}@media print{header,.noprint{display:none}}</style><link rel="stylesheet" href="/static/ui.css"><script src="/static/ui.js" defer></script></head><body>
+<header class="p-3"><div class="container d-flex flex-wrap gap-3 align-items-center">
+<a class="brand fs-4 fw-bold me-auto" href="/">CafeQ</a>{% if g.user %}<a href="/">Menu</a>{% else %}<a href="/">Home</a>{% endif %}
+{% if g.user %}<a href="/cart">Cart ({{cart_count}})</a><a href="/orders">My orders</a>
+{% if g.user.role!='customer' %}<a href="/staff">Counter</a>{% endif %}
+{% if g.user.role=='admin' %}<a href="/admin">Manage menu</a><a href="/users">Users</a><a href="/reports">Reports</a>{% endif %}
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{session.csrf}}"><button class="btn btn-sm btn-outline-light">Log out</button></form>
+{% else %}<a href="/login">Log in</a>{% endif %}</div></header>
+<main class="container py-4">{% for m in get_flashed_messages() %}<div class="alert alert-info">{{m}}</div>{% endfor %}
+{% block body %}{% endblock %}</main></body></html>

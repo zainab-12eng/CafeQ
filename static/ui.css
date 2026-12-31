@@ -1,0 +1,24 @@
+/* Search expand */
+.search input[name=q]{max-width:14rem;transition:max-width .35s}
+.search input[name=q]:focus{max-width:100%}
+/* Skeleton handoff */
+.card>*{transition:opacity .4s}
+.card.loading{background:linear-gradient(100deg,#e6d7bd 30%,#fbf5e8 50%,#e6d7bd 70%) 0/300% 100%;animation:shimmer 1s infinite linear}
+.card.loading>*{opacity:0}
+@keyframes shimmer{to{background-position:-150% 0}}
+/* Tab pill glide */
+.tabs{position:relative}
+.tabs .btn{position:relative;z-index:1;border:0;background:none;color:#2C2725}
+.tabs .btn.on{color:#fff}
+.pill{position:absolute;background:#96584E;border-radius:30px;transition:all .25s}
+/* Toggle squash */
+.squash{appearance:none;width:46px;height:26px;border-radius:20px;background:#b8ad9c;position:relative;vertical-align:middle;cursor:pointer;transition:background .25s}
+.squash::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:20px;background:#fff;transition:all .25s}
+.squash:active::after{width:28px}
+.squash:checked{background:#798165}
+.squash:checked::after{left:23px}
+.squash:checked:active::after{left:15px}
+/* Button to progress */
+.btn.progressing{pointer-events:none;background:linear-gradient(#798165,#798165) left/0 100% no-repeat #2C2725;color:#fff;animation:fill .6s forwards}
+@keyframes fill{to{background-size:100% 100%}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}

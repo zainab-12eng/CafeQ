@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<form method="post" action="/login" class="card card-body gap-3 mx-auto p-4" style="max-width:26rem">
+<h1 class="h3 text-center">{{'Create your account' if signup else 'Welcome back'}}</h1>
+<input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="action" value="{{'register' if signup else 'login'}}">
+{% if signup %}<input class="form-control" name="name" placeholder="Full name" required>{% endif %}
+<input class="form-control" type="email" name="email" placeholder="Email" required>
+<input class="form-control" type="password" name="password" placeholder="Password{{' (6 or more characters)' if signup}}" required>
+<button class="btn btn-primary">{{'Sign up' if signup else 'Log in'}}</button>
+<p class="text-center mb-0">{% if signup %}Already have an account? <a href="/login">Log in</a>{% else %}New here? <a href="/signup">Sign up</a>{% endif %}</p></form>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}<h1 class="h3">Today's menu</h1>
+<form class="d-flex gap-2 my-3 search"><input class="form-control" name="q" value="{{search}}" placeholder="Search food">
+<input type="hidden" name="cat" value="{{cat}}">
+<button class="btn btn-primary">Search</button></form><nav class="tabs d-flex flex-wrap gap-2 mb-3">{% for c in [""]+cats %}<a class="btn btn-{{'primary' if c==cat else 'outline-secondary'}}" href="{{url_for('menu.home', cat=c)}}">{{c or 'All'}}</a>{% endfor %}</nav><div class="row g-3">
+{% for i in items %}<div class="col-sm-6 col-lg-4"><div class="card h-100">
+<img class="card-img-top food" src="{{picture(i)}}" alt="{{i.name}}">
+<div class="card-body"><h2 class="h5">{{i.name}} {% if i.special %}<span class="badge text-bg-warning">Today's special</span>{% endif %}</h2>
+<p class="text-muted mb-1">{{i.category}}{% if i.stars %}, rated {{i.stars}}/5{% endif %}</p>
+<p class="fs-5">Rs {{price(i)}} {% if i.discount %}<s class="text-muted small">Rs {{i.price}}</s>{% endif %}</p>
+{% if i.available and i.stock>0 %}<form method="post" action="/cart" class="d-flex gap-2">
+<input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="item" value="{{i.id}}"><input type="hidden" name="add" value="1">
+<input class="form-control w-25" type="number" name="qty" value="1" min="1" max="20" aria-label="Quantity"><button class="btn btn-primary">Add to cart</button></form>
+{% else %}<span class="badge text-bg-secondary">Sold out</span>{% endif %}</div></div></div>
+{% else %}<p>No items found. Try another search.</p>{% endfor %}</div>{% endblock %}

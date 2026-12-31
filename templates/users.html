@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1 class="h3">Users and staff</h1>
+{% for u in users %}<form method="post" class="card card-body mb-2 flex-row flex-wrap gap-2"><input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="id" value="{{u.id}}">
+<span class="me-auto">{{u.name}}, {{u.email}}</span><select name="role">{% for r in ['customer','staff','admin'] %}<option {{'selected' if r==u.role}}>{{r}}</option>{% endfor %}</select>
+<input type="password" name="password" placeholder="New password (optional)"><button class="btn btn-sm btn-primary">Save</button></form>{% endfor %}{% endblock %}

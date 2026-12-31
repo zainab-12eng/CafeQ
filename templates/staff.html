@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}<h1 class="h3">Counter</h1>
+<form class="d-flex gap-2 mb-3"><input class="form-control" type="number" name="token" value="{{token or ''}}" placeholder="Verify today's token"><button class="btn btn-primary">Find</button><a class="btn btn-outline-secondary" href="/staff">All</a></form>
+<div class="row g-3">{% for o,ls in orders %}<div class="col-md-4"><div class="card card-body"><div class="token">{{o.token}}</div>
+<p>{{o.customer}}, pickup {{o.pickup}}<br><strong>{{o.status}}</strong>, Rs {{o.total}}</p>{% for l in ls %}<div>{{l.qty}} x {{l.name}}</div>{% endfor %}
+{% if o.status in flow %}<form method="post" class="mt-2"><input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="order" value="{{o.id}}"><input type="hidden" name="from" value="{{o.status}}"><button class="btn btn-primary">Mark {{flow[o.status]}}</button></form>{% endif %}
+<a href="/bill/{{o.id}}">Bill</a></div></div>{% else %}<p>No orders to show.</p>{% endfor %}</div>
+<h2 class="h5 mt-4">Item availability</h2><div class="d-flex flex-wrap gap-3">
+{% for i in items %}<form method="post" action="/toggle"><input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="item" value="{{i.id}}">
+<label><input type="checkbox" class="squash auto" {{'checked' if i.available}}> {{i.name}}</label></form>{% endfor %}</div>
+<script>setInterval(()=>{if(!document.activeElement.matches('input'))location.reload()},15000)</script>{% endblock %}

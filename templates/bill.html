@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h1 class="h4">CafeQ bill, token {{o.token}}</h1><p>{{o.day}}, order #{{o.id}}, {{o.status}}</p>
+<table class="table">{% for l in lines %}<tr><td>{{l.qty}} x {{l.name}}</td><td>Rs {{l.qty*l.price}}</td></tr>{% endfor %}<tr><th>Total</th><th>Rs {{o.total}}</th></tr></table>
+<button class="btn btn-primary noprint" onclick="print()">Print or save as PDF</button>{% endblock %}
