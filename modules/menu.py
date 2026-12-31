@@ -1,8 +1,10 @@
 """Module 2: Menu browsing and menu management."""
-import os
-import secrets
+import base64
+from io import BytesIO
 
-from flask import Blueprint, current_app, flash, g, redirect, render_template, request
+from flask import Blueprint, flash, g, redirect, render_template, request
+
+from PIL import Image
 
 import db
 from common import role
@@ -27,15 +29,15 @@ def home():
 
 
 def save_upload(file):
-    ext = os.path.splitext(file.filename)[1].lower()
-    if ext not in (".jpg", ".jpeg", ".jfif", ".png", ".webp"):
+    try:
+        image = Image.open(file.stream).convert("RGB")
+    except OSError:
         flash("Photo not saved: use JPG, PNG or WEBP.")
         return ""
-    folder = os.path.join(current_app.static_folder, "uploads")
-    os.makedirs(folder, exist_ok=True)
-    name = secrets.token_hex(8) + ext.replace(".jfif", ".jpg")
-    file.save(os.path.join(folder, name))
-    return "/static/uploads/" + name
+    image.thumbnail((600, 600))
+    buffer = BytesIO()
+    image.save(buffer, "JPEG", quality=80)
+    return "data:image/jpeg;base64," + base64.b64encode(buffer.getvalue()).decode()
 
 
 @bp.route("/admin", methods=["GET", "POST"])

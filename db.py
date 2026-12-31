@@ -5,7 +5,7 @@ from pymongo import MongoClient, ReturnDocument
 from werkzeug.security import generate_password_hash
 
 URI = os.environ.get("MONGO_URI", "mongodb://localhost:27017")
-data = MongoClient(URI, serverSelectionTimeoutMS=3000)["cafeq"]
+data = MongoClient(URI, serverSelectionTimeoutMS=10000)["cafeq"]
 
 MENU = [("Chicken Biryani", "Meals", 250), ("Samosa", "Snacks", 40),
         ("Chicken Samosa", "Snacks", 60), ("Macaroni Samosa", "Snacks", 50),

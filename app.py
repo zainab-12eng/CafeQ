@@ -11,14 +11,16 @@ from modules import auth, billing, inventory, menu, orders, reports
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 KEY_PATH = os.path.join(BASE, "secret.key")
-if not os.path.exists(KEY_PATH):
-    with open(KEY_PATH, "w") as f:
-        f.write(secrets.token_hex(32))
-
-app = Flask(__name__)
+app = Flask(__name__, static_folder="public/static", static_url_path="/static")
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
-with open(KEY_PATH) as f:
-    app.secret_key = f.read()
+secret = os.environ.get("SECRET_KEY")
+if not secret:
+    if not os.path.exists(KEY_PATH):
+        with open(KEY_PATH, "w") as f:
+            f.write(secrets.token_hex(32))
+    with open(KEY_PATH) as f:
+        secret = f.read()
+app.secret_key = secret
 db.seed(db.data)
 for module in (auth, menu, orders, billing, inventory, reports):
     app.register_blueprint(module.bp)
